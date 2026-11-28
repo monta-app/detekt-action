@@ -11,15 +11,17 @@ runs:
   using: "composite"
   steps:
     - name: Checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
     - name: Set up JDK
-      uses: actions/setup-java@v6
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
       with:
         distribution: "corretto"
         java-version: "21"
     - name: Setup Detekt configuration
       run: |
-        config_file="${{ inputs.detekt-config-file }}"
+        config_file="${DETEKT_CONFIG_FILE}"
         if [ -n "$config_file" ]; then
           echo "Using provided custom detekt configuration file: $config_file"
           # A repo whose config is already named detekt.yml needs no copy
@@ -29,8 +31,11 @@ runs:
           fi
         else
           echo "Using bundled centralized configuration"
-          cp "${{ github.action_path }}/conf/detekt.yml" detekt.yml
+          cp "${ACTION_PATH}/conf/detekt.yml" detekt.yml
         fi
+      env:
+        DETEKT_CONFIG_FILE: ${{ inputs.detekt-config-file }}
+        ACTION_PATH: ${{ github.action_path }}
       shell: bash
     - name: Run Detekt with reviewdog
       run: |
