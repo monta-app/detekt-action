@@ -4,9 +4,6 @@ metadata:
   # Name of the project
   name: detekt-action
   description: Repository for the Kotlin Detekt configuration
-  # Specifies the directory of the docs
-  annotations:
-    backstage.io/techdocs-ref: dir:.
   labels:
     tier: '3'
 # The spec defines who becomes the owner of the system in backstage
