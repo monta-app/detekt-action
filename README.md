@@ -42,16 +42,3 @@ You can optionally provide your own detekt.yml configuration file instead of usi
 |-----------|-------------|----------|---------|
 | `github-token` | GitHub token used by reviewdog to post annotations on the pull request | Yes | - |
 | `detekt-config-file` | Path to custom detekt.yml config file | No | Uses centralized config |
-
-#### Local Usage
-
-1. Build Dockerfile
-  
-    ```bash
-    docker build -t monta-detekt:latest -f Dockerfile.monta-detekt .
-    ```
-2. Run `monta-detekt:latest` on your repo with:
-    ```bash
-    # cd into your repo
-    docker run --rm -v $PWD:/app monta-detekt:latest
-    ```
